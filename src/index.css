@@ -14,7 +14,7 @@
   --ink: #0f172a; /* texto grafito */
   --muted: #475569; /* texto secundario */
   --accent: #1e3a8a; /* azul marino corporativo */
-  --accent-2: #0284c7; /* azul acero */
+  --accent-2: #0369a1; /* azul acero (contraste AA ≥ 4.5:1 sobre blanco y superficies claras) */
   --on-accent: #ffffff; /* texto sobre botones de acento */
   --accent-soft: rgb(30 58 138 / 0.07);
 }
@@ -63,6 +63,13 @@ body {
 /* Compensa la navbar fija al saltar a una sección */
 section[id] {
   scroll-margin-top: 5rem;
+}
+
+/* Quien pidió menos movimiento en el sistema no recibe scroll animado */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 ::selection {

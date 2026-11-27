@@ -14,7 +14,32 @@ export default function Modal({ open, onClose, title, subtitle, children, size =
   useEffect(() => {
     if (!open) return
     const previouslyFocused = document.activeElement
-    const onKey = (e) => e.key === 'Escape' && onClose()
+    const FOCUSABLE =
+      'a[href], button:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex="-1"])'
+
+    // Escape cierra; Tab queda atrapado dentro del diálogo (aria-modal no lo impide por sí solo)
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (e.key !== 'Tab' || !dialogRef.current) return
+      const items = [...dialogRef.current.querySelectorAll(FOCUSABLE)]
+      if (items.length === 0) {
+        e.preventDefault()
+        return
+      }
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || active === dialogRef.current)) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
 
     document.addEventListener('keydown', onKey)
     const prevOverflow = document.body.style.overflow
@@ -61,7 +86,7 @@ export default function Modal({ open, onClose, title, subtitle, children, size =
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="-mr-2 cursor-pointer rounded-md p-2 text-muted transition hover:bg-accent-soft hover:text-ink"
+            className="-mr-2 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition hover:bg-accent-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2"
           >
             <X className="h-5 w-5" />
           </button>

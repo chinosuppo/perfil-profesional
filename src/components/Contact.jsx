@@ -21,8 +21,9 @@ async function copyToClipboard(text) {
   }
 }
 
-const cardBase =
-  'avoid-break group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-2/60 hover:shadow-lg'
+const cardBase = 'avoid-break group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm'
+// Solo las tarjetas que son enlaces responden al puntero (la de email no es un enlace)
+const cardLink = `${cardBase} transition motion-safe:hover:-translate-y-0.5 hover:border-accent-2/60 hover:shadow-lg`
 
 function CardHeader({ icon: Icon, title, value }) {
   return (
@@ -67,7 +68,7 @@ export default function Contact() {
 
         <div className="mt-12 grid gap-5 sm:grid-cols-3">
           {/* LinkedIn */}
-          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={cardBase}>
+          <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={cardLink}>
             <CardHeader icon={LinkedinIcon} title="LinkedIn" value={contact.linkedinLabel} />
             <span className="no-print mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent">
               Ver perfil
@@ -81,7 +82,7 @@ export default function Contact() {
             <div className="no-print mt-auto flex flex-wrap gap-2 pt-6">
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-on-accent transition hover:opacity-90"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-sm font-semibold text-on-accent transition hover:opacity-90"
               >
                 Escribir
               </a>
@@ -89,7 +90,7 @@ export default function Contact() {
                 type="button"
                 onClick={handleCopy}
                 aria-live="polite"
-                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition ${
+                className={`inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition ${
                   copied
                     ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                     : 'border-line text-ink hover:border-accent-2 hover:text-accent-2'
@@ -102,7 +103,7 @@ export default function Contact() {
           </div>
 
           {/* WhatsApp */}
-          <a href={waLink} target="_blank" rel="noopener noreferrer" className={cardBase}>
+          <a href={waLink} target="_blank" rel="noopener noreferrer" className={cardLink}>
             <CardHeader icon={MessageCircle} title="WhatsApp" value={contact.whatsappLabel} />
             <span className="no-print mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-accent">
               Enviar mensaje

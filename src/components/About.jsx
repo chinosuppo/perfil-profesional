@@ -22,7 +22,7 @@ function ProfilePhoto() {
       ) : (
         <div className="flex h-full w-full flex-col items-center justify-center gap-1 text-muted">
           <User className="h-10 w-10" strokeWidth={1.5} />
-          <span className="text-[10px] font-medium tracking-wide uppercase">perfil.jpg</span>
+          <span className="text-xs font-medium tracking-wide uppercase">perfil.jpg</span>
         </div>
       )}
     </div>

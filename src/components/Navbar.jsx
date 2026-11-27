@@ -20,16 +20,19 @@ function ThemeSwitch({ theme, onToggle }) {
       aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
       title={isDark ? 'Modo claro' : 'Modo oscuro'}
       onClick={onToggle}
-      className="relative inline-flex h-8 w-15 shrink-0 cursor-pointer items-center rounded-full border border-line bg-surface-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2"
+      className="inline-flex h-11 w-15 shrink-0 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2"
     >
-      <Sun className="absolute left-2 h-3.5 w-3.5 text-muted" aria-hidden="true" />
-      <Moon className="absolute right-2 h-3.5 w-3.5 text-muted" aria-hidden="true" />
-      <span
-        className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-on-accent shadow-sm transition-transform duration-300 ${
-          isDark ? 'translate-x-8' : 'translate-x-1'
-        }`}
-      >
-        {isDark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+      {/* Pista visual: el área táctil del botón mide 44px, la pista 32px */}
+      <span className="relative flex h-8 w-15 items-center rounded-full border border-line bg-surface-2 transition-colors" aria-hidden="true">
+        <Sun className="absolute left-2 h-3.5 w-3.5 text-muted" />
+        <Moon className="absolute right-2 h-3.5 w-3.5 text-muted" />
+        <span
+          className={`relative z-10 flex h-6 w-6 items-center justify-center rounded-full bg-accent text-on-accent shadow-sm transition-transform duration-300 motion-reduce:transition-none ${
+            isDark ? 'translate-x-8' : 'translate-x-1'
+          }`}
+        >
+          {isDark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+        </span>
       </span>
     </button>
   )
@@ -91,7 +94,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
-            className="rounded-md p-2 text-ink hover:bg-accent-soft"
+            className="flex h-11 w-11 items-center justify-center rounded-md text-ink hover:bg-accent-soft"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

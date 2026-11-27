@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import {
   AlertTriangle,
   ExternalLink,
@@ -32,7 +32,7 @@ function ProjectCard({ project, onOpen }) {
   const VisIcon = vis.icon
 
   return (
-    <article className="avoid-break group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-accent-2/50 hover:shadow-lg sm:p-7">
+    <article className="avoid-break flex h-full flex-col rounded-2xl border border-line bg-surface p-6 shadow-sm sm:p-7">
       <div className="flex flex-wrap items-center gap-2">
         <span
           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${vis.className}`}
@@ -82,7 +82,7 @@ function ProjectCard({ project, onOpen }) {
         {project.actions.map((action, i) => {
           const primary = i === 0
           const base =
-            'inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition'
+            'inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2'
           const style = primary
             ? 'bg-accent text-on-accent hover:opacity-90'
             : 'border border-line text-ink hover:border-accent-2 hover:text-accent-2'
@@ -170,7 +170,8 @@ export default function Projects({ perfil }) {
   const [modal, setModal] = useState(null) // { project, type }
 
   const visible = perfil === 'todos' ? projects : projects.filter((p) => p.categories.includes(perfil))
-  const close = () => setModal(null)
+  // Referencia estable: el efecto de Modal depende de onClose y no debe re-ejecutarse en cada render
+  const close = useCallback(() => setModal(null), [])
 
   return (
     <section id="proyectos" className="py-20 sm:py-24">

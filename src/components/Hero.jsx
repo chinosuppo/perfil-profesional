@@ -44,7 +44,7 @@ export default function Hero({ perfil, onChangePerfil, onPrint }) {
           <div className="no-print mt-8">
             <p className="mb-3 text-xs font-semibold tracking-wider text-muted uppercase">Ver perfil enfocado en</p>
             <div
-              role="tablist"
+              role="group"
               aria-label="Enfoque del perfil"
               className="inline-flex w-full flex-wrap gap-2 rounded-xl border border-line bg-surface p-1.5 sm:w-auto"
             >
@@ -54,11 +54,9 @@ export default function Hero({ perfil, onChangePerfil, onPrint }) {
                   <button
                     key={p.key}
                     type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls="proyectos"
+                    aria-pressed={selected}
                     onClick={() => onChangePerfil(p.key)}
-                    className={`flex-1 cursor-pointer rounded-lg px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all sm:flex-none ${
+                    className={`flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-2 sm:flex-none ${
                       selected
                         ? 'bg-accent text-on-accent shadow-sm'
                         : 'text-muted hover:bg-accent-soft hover:text-ink'
