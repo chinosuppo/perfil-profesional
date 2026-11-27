@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Consultoría Operativa · Análisis de Datos · IA</title>
+    <meta
+      name="description"
+      content="Transformo procesos operativos y datos complejos en herramientas digitales funcionales. Consultoría operativa, análisis de datos y soluciones con IA."
+    />
+    <!-- Aplica el tema (elección guardada o, si no hay, el del sistema) ANTES del primer render (evita parpadeo claro/oscuro) -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme')
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (dark) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
